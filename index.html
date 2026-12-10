@@ -286,7 +286,9 @@ function render(rows){
   // 같은 반·번호는 마지막 제출만
   const latest = new Map();
   const day = $('#tday').value;
-  rows = rows.filter(r => String(r.time).startsWith(day));
+  // 시트 표시 형식(예: 2026. 12. 15 오전 8:30:00)과 상관없이 날짜만 뽑아 비교
+  const ymd = t => { const m = String(t).match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/); return m ? `${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}` : ''; };
+  rows = rows.filter(r => !day || ymd(r.time) === day);
   rows.forEach(r => latest.set(`${r.ban}-${r.bun}`, r));
   let list = [...latest.values()];
   if(fBan) list = list.filter(r => String(r.ban) === fBan);
