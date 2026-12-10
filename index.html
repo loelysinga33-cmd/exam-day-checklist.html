@@ -257,7 +257,7 @@ $('#form').addEventListener('submit', async e => {
 });
 
 /* ---------- 교사용 ---------- */
-(() => { const t = new Date(Date.now() + 9*3600e3).toISOString().slice(0,10); if(t === '2026-12-16') $('#tday').value = t; })();
+(() => { const t = new Date(Date.now() + 9*3600e3).toISOString().slice(0,10); $('#tday').value = (t === '2026-12-15' || t === '2026-12-16') ? t : ''; })();
 $('#toTeacher').onclick = () => { $('#student').style.display='none'; $('#teacher').style.display='block'; window.scrollTo(0,0); };
 $('#backBtn').onclick  = () => { $('#teacher').style.display='none'; $('#student').style.display='block'; };
 
