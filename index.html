@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2학기 2차 정기시험 당일 체크리스트</title>
+<style>
+  :root{
+    --bg:#f6f4ef; --card:#ffffff; --ink:#1f2328; --muted:#5f6670;
+    --line:#e3dfd6; --accent:#1d5c8f; --accent-soft:#e6eff7;
+    --ok:#1f7a4d; --ok-soft:#e5f3ec; --warn:#b4471e; --warn-soft:#fbece5;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+    line-height:1.55;-webkit-text-size-adjust:100%}
+  .wrap{max-width:760px;margin:0 auto;padding:20px 16px 80px}
+  header{padding:8px 4px 16px}
+  .tag{display:inline-block;font-size:13px;font-weight:700;color:var(--accent);
+    background:var(--accent-soft);padding:4px 10px;border-radius:999px}
+  h1{font-size:25px;margin:10px 0 6px;letter-spacing:-.02em}
+  .lead{color:var(--muted);margin:0;font-size:15.5px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:18px;margin:14px 0}
+  h2{font-size:18px;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+  h2 .num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;
+    background:var(--accent);color:#fff;font-size:14px}
+  .sub{color:var(--muted);font-size:14px;margin:0 0 10px}
+  table.tt{width:100%;border-collapse:collapse;font-size:14.5px}
+  table.tt th,table.tt td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:center}
+  table.tt th{background:#faf8f3;font-weight:700}
+  .note{font-size:14px;color:var(--muted);margin-top:8px}
+  .alert{background:var(--warn-soft);border-left:4px solid var(--warn);border-radius:10px;
+    padding:12px 14px;font-size:15px;margin:14px 0}
+  .alert b{color:var(--warn)}
+  label.item{display:flex;gap:12px;align-items:flex-start;padding:12px 10px;margin:0 -10px;
+    border-radius:10px;cursor:pointer;transition:background .15s}
+  label.item:hover{background:#faf8f3}
+  label.item input{flex:none;width:24px;height:24px;margin-top:1px;accent-color:var(--ok)}
+  label.item .t{font-size:16px}
+  label.item .d{display:block;font-size:14px;color:var(--muted);margin-top:2px}
+  label.item.checked{background:var(--ok-soft)}
+  .divider{border-top:1px dashed var(--line);margin:4px 0}
+  .progress{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px}
+  .bar{height:10px;background:#e8e4da;border-radius:999px;overflow:hidden}
+  .bar > i{display:block;height:100%;width:0;background:var(--ok);transition:width .25s}
+  .ptext{font-size:14px;color:var(--muted);margin-top:5px;display:flex;justify-content:space-between}
+  .fields{display:grid;grid-template-columns:1fr 1fr 2fr;gap:10px}
+  .fields label{font-size:14px;font-weight:700;display:block;margin-bottom:4px}
+  .fields input{width:100%;font-size:17px;padding:10px 12px;border:1px solid var(--line);
+    border-radius:10px;background:#fff}
+  .fields input:focus{outline:2px solid var(--accent);border-color:transparent}
+  button{font:inherit;cursor:pointer}
+  .btn{width:100%;padding:15px;border:0;border-radius:12px;background:var(--accent);color:#fff;
+    font-size:17px;font-weight:700;margin-top:14px}
+  .btn:disabled{opacity:.5;cursor:default}
+  .msg{margin-top:12px;font-size:15px;padding:12px 14px;border-radius:10px;display:none}
+  .msg.ok{display:block;background:var(--ok-soft);color:var(--ok)}
+  .msg.err{display:block;background:var(--warn-soft);color:var(--warn)}
+  footer{text-align:center;margin-top:28px}
+  .teacher-link{font-size:13px;color:var(--muted);background:none;border:0;text-decoration:underline}
+  /* teacher view */
+  #teacher{display:none}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .row input{font-size:15px;padding:9px 11px;border:1px solid var(--line);border-radius:10px}
+  .sbtn{padding:9px 14px;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:#fff;font-weight:700}
+  .sbtn.ghost{background:#fff;color:var(--accent)}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+  .stat{background:#faf8f3;border-radius:12px;padding:12px;text-align:center}
+  .stat b{display:block;font-size:24px}
+  .stat span{font-size:13px;color:var(--muted)}
+  .rtable{width:100%;border-collapse:collapse;font-size:14px}
+  .rtable th,.rtable td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+  .rtable th{background:#faf8f3;position:sticky;top:0}
+  .pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12.5px;margin:1px 2px 1px 0}
+  .pill.ok{background:var(--ok-soft);color:var(--ok)}
+  .pill.no{background:var(--warn-soft);color:var(--warn)}
+  .missing{font-size:14px;margin-top:8px}
+  @media (max-width:520px){ .fields{grid-template-columns:1fr 1fr} .fields .name{grid-column:1/-1} h1{font-size:22px} }
+  @media print{ .progress,.btn,footer,#submitCard{display:none} body{background:#fff} .card{break-inside:avoid} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ===================== 학생용 화면 ===================== -->
+<main id="student">
+  <header>
+    <span class="tag">2학기 2차 정기시험 당일</span>
+    <h1>오늘은 시험날!<br>집을 나서기 전 체크리스트</h1>
+    <p class="lead">이번 시험부터 <b>스마트기기 부정행위 예방 절차</b>가 새로 적용되어 사물함, 복장, 전자기기 관리가 훨씬 엄격해졌어요. 집을 나서기 전에 하나씩 확인하고 체크해 주세요.</p>
+  </header>
+
+  <div class="card">
+    <h2>📅 시험 시간표</h2>
+    <table class="tt">
+      <tr><th>교시</th><th>12월 15일(화)</th><th>12월 16일(수)</th></tr>
+      <tr><td>1교시</td><td>09:05~09:45<br>자기주도학습</td><td>09:10~09:55<br>역사</td></tr>
+      <tr><td>2교시</td><td>10:05~10:50<br>수학</td><td>10:15~11:00<br>영어</td></tr>
+      <tr><td>3교시</td><td>11:10~11:55<br>국어</td><td>11:20~12:05<br>과학</td></tr>
+    </table>
+    <p class="note">※ 아침 방송(전자기기 수거)은 <b>8시 50분</b>에 시작합니다.</p>
+  </div>
+
+  <div class="progress">
+    <div class="bar"><i id="barFill"></i></div>
+    <div class="ptext"><span id="ptext">0 / 0 확인</span><span id="pleft"></span></div>
+  </div>
+
+  <form id="form" autocomplete="off">
+
+  <div class="card">
+    <h2><span class="num">1</span>복장</h2>
+    <p class="sub"><b style="color:var(--ok)">OK · 이렇게 입어요</b> 반팔 체육복 + 후드집업, 또는 긴팔 체육복<br><b style="color:var(--warn)">NO · 안 돼요</b> 단추 있는 생활복·외투, 모자, 장신구(귀걸이·목걸이·팔찌·반지 등)</p>
+    <label class="item"><input type="checkbox" name="c" value="체육복 착용">
+      <span class="t"><b>반팔 체육복 + 후드집업</b> 또는 <b>긴팔 체육복</b>을 입고 등교해요.</span></label>
+    <label class="item"><input type="checkbox" name="c" value="단추 스티커 부착 안내 확인">
+      <span class="t">단추가 있는 옷(외투 포함)을 입으면 학교에서 나눠 주는 <b>스티커로 단추를 모두 가려야</b> 한다는 걸 알아요.
+      <span class="d">되도록 단추 없는 옷을 준비하면 편해요.</span></span></label>
+    <label class="item"><input type="checkbox" name="c" value="단추 생활복·외투·모자·장신구 착용 안 함">
+      <span class="t"><b>단추 있는 생활복·외투, 모자, 장신구</b>(귀걸이·목걸이·팔찌·반지 등)는 착용하지 않아요.</span></label>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">2</span>전자기기</h2>
+    <div class="alert">휴대폰뿐 아니라 <b>스마트워치, 무선 이어폰, 스마트 안경</b> 등 모든 전자기기가 대상입니다. 아침 방송 때 <b>전원을 끈 상태로 빠짐없이</b> 담임 선생님께 제출합니다.</div>
+    <label class="item"><input type="checkbox" name="c" value="전자기기 전원 끄고 전부 제출">
+      <span class="t">아침에 가진 <b>전자기기를 전원을 끈 채 하나도 빠짐없이</b> 제출할 준비가 됐어요.</span></label>
+    <label class="item"><input type="checkbox" name="c" value="주머니·필통·가방 속 전자기기 확인">
+      <span class="t">주머니, 필통, 가방 속에 <b>깜빡한 전자기기가 없는지</b> 미리 확인했어요.
+      <span class="d">"그냥 가지고만 있었어요"도 부정행위로 처리될 수 있어요. 꼭 필요하지 않으면 집에 두고 오세요.</span></span></label>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">3</span>필기구</h2>
+    <label class="item"><input type="checkbox" name="c" value="사인펜·수정테이프·볼펜 준비">
+      <span class="t"><b>컴퓨터용 사인펜, 수정테이프, 볼펜(연필, 샤프, 지우개)</b>을 필통에 챙겼어요.</span></label>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">4</span>등교와 시험 중 규칙</h2>
+    <label class="item"><input type="checkbox" name="c" value="8:45 등교">
+      <span class="t"><b>아침 방송 전 8시 45분에</b> 교실에 도착하도록 일찍 나와요.
+      <span class="d">지각 시 교실에 바로 들어오지 못하고 2층 평가본부에서 전자기기 제출·점검을 받은 뒤 입실하며, 금속탐지기 점검도 받습니다.</span></span></label>
+    <label class="item"><input type="checkbox" name="c" value="등교 후 단추 스티커 부착">
+      <span class="t">등교 후 <b>단추 있는 옷은 단추에 스티커를 붙여요.</b></span></label>
+    <label class="item"><input type="checkbox" name="c" value="8:55 교실 이동 확인">
+      <span class="t"><b>8시 55분에 앞 번호 15명</b>은 시험 교실로 이동해요.</span></label>
+    <label class="item"><input type="checkbox" name="c" value="준비령 시 모든 짐 가방에 넣어 복도로">
+      <span class="t">준비령이 울리면 <b>모든 짐을 가방에 넣어 복도로</b> 내놓아요.
+      <span class="d">· 귀중품은 가져오지 않아요.<br>· 다른 반·다른 사람 가방을 만지거나 기웃거리지 않아요.</span></span></label>
+    <label class="item"><input type="checkbox" name="c" value="본시 전 안경 점검">
+      <span class="t">본시 전 <b>안경을 벗어 양손과 함께 책상 위에 올려놓고</b> 감독 선생님께 점검을 받아요.</span></label>
+    <label class="item"><input type="checkbox" name="c" value="시험 중 화장실 안내 확인">
+      <span class="t">시험 중 화장실은 <b>부득이한 경우에만</b> 이용해요.
+      <span class="d">· 복도 감독 선생님의 지시를 따라요.<br>· 금속탐지기 검사와 주머니 속 소지품 검사를 받을 수 있어요.<br>· 선생님이 정해 주신 칸을 이용해요.</span></span></label>
+    <label class="item"><input type="checkbox" name="c" value="금속탐지기 소리 안내 확인">
+      <span class="t">시험 중에 <b>금속탐지기 소리가 수시로 울릴 수 있어요.</b>
+      <span class="d">소리가 나도 놀라지 말고 내 시험에 집중해요.</span></span></label>
+    <label class="item"><input type="checkbox" name="c" value="종료 전 퇴실 불가 확인">
+      <span class="t">시험이 끝나기 전에는 <b>교실 밖으로 나갈 수 없어요.</b></span></label>
+  </div>
+
+  <div class="card" style="background:#fdf3d7;border-color:#f1d98a">
+    <h2>🤝 모두 함께 지키는 세 가지 약속</h2>
+    <p class="sub" style="color:var(--ink);font-size:15.5px;margin:6px 0 0">① 불필요한 논란은 미리 차단하기<br>② 감독관 선생님의 지시에 응하기<br>③ 시간이 지체되지 않도록 적극 협조하기</p>
+  </div>
+
+  <div class="card" id="submitCard">
+    <h2>✏️ 제출하기</h2>
+    <p class="sub">반, 번호, 이름을 쓰고 제출하세요. 다시 제출하면 마지막 제출 내용으로 기록됩니다.</p>
+    <div class="fields">
+      <div><label for="ban">반</label><input id="ban" inputmode="numeric" pattern="[0-9]*" maxlength="2" required></div>
+      <div><label for="bun">번호</label><input id="bun" inputmode="numeric" pattern="[0-9]*" maxlength="2" required></div>
+      <div class="name"><label for="nm">이름</label><input id="nm" maxlength="10" required></div>
+    </div>
+    <button class="btn" id="sendBtn" type="submit">체크리스트 제출</button>
+    <div class="msg" id="msg"></div>
+  </div>
+  </form>
+
+  <footer><button class="teacher-link" type="button" id="toTeacher">교사용 응답 보기</button></footer>
+</main>
+
+<!-- ===================== 교사용 화면 ===================== -->
+<section id="teacher">
+  <header>
+    <span class="tag">교사용</span>
+    <h1>시험 당일 체크리스트 응답 현황</h1>
+    <p class="lead">교사용 비밀번호와 반을 입력하면 그 반의 응답을 불러옵니다.</p>
+  </header>
+  <div class="card">
+    <div class="row">
+      <input id="tkey" type="password" placeholder="비밀번호" style="width:130px">
+      <select id="tday" style="font-size:15px;padding:9px 11px;border:1px solid var(--line);border-radius:10px"><option value="2026-12-15">12/15(화)</option><option value="2026-12-16">12/16(수)</option></select>
+      <input id="tban" inputmode="numeric" placeholder="반" style="width:90px">
+      <button class="sbtn" id="loadBtn" type="button">불러오기</button>
+      <button class="sbtn ghost" id="backBtn" type="button">학생 화면</button>
+    </div>
+    <div class="msg" id="tmsg"></div>
+    <div id="tout"></div>
+  </div>
+</section>
+
+</div>
+
+<script>
+/* ▼▼ 구글 Apps Script 웹 앱 배포 후 받은 URL을 여기에 붙여 넣으세요 ▼▼ */
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwmo26o_cmrPWABlB8PqA0wRo8JczXR3-Bn392P_ZfsV7HUGKCIZh6lRrSrmckqHTjp/exec";
+/* ▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲ */
+
+const KIND = "시험 당일";   // 응답이 저장될 구분 (비우면 기본 시트)
+const $ = s => document.querySelector(s);
+const boxes = [...document.querySelectorAll('input[name="c"]')];
+const ITEMS = boxes.map(b => b.value);
+const configured = () => /^https:\/\/script\.google\.com\/.*\/exec$/.test(SCRIPT_URL.trim());
+
+function update(){
+  const n = boxes.filter(b => b.checked).length;
+  boxes.forEach(b => b.closest('label').classList.toggle('checked', b.checked));
+  $('#barFill').style.width = (n / boxes.length * 100) + '%';
+  $('#ptext').textContent = `${n} / ${boxes.length} 확인`;
+  $('#pleft').textContent = n === boxes.length ? '모두 확인 완료 👍' : `${boxes.length - n}개 남음`;
+}
+boxes.forEach(b => b.addEventListener('change', update));
+update();
+
+function show(el, cls, text){ el.className = 'msg ' + cls; el.textContent = text; }
+
+$('#form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const ban = $('#ban').value.trim(), bun = $('#bun').value.trim(), nm = $('#nm').value.trim();
+  const msg = $('#msg');
+  if(!/^\d{1,2}$/.test(ban) || !/^\d{1,2}$/.test(bun) || !nm){
+    show(msg, 'err', '반, 번호는 숫자로, 이름까지 모두 입력해 주세요.'); return;
+  }
+  const checked = boxes.filter(b => b.checked).map(b => b.value);
+  const unchecked = ITEMS.filter(v => !checked.includes(v));
+  if(unchecked.length && !confirm(`아직 확인하지 않은 항목이 ${unchecked.length}개 있어요.\n그래도 제출할까요?`)) return;
+  if(!configured()){ show(msg, 'err', '제출 주소가 아직 설정되지 않았어요. 선생님께 알려 주세요.'); return; }
+
+  const btn = $('#sendBtn'); btn.disabled = true; btn.textContent = '제출 중…';
+  try{
+    const res = await fetch(SCRIPT_URL, {
+      method:'POST',
+      headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body: JSON.stringify({kind:KIND, ban, bun, name:nm, checked, unchecked, total:ITEMS.length})
+    });
+    const data = await res.json();
+    if(!data.ok) throw new Error(data.error || '오류');
+    show(msg, 'ok', `${ban}반 ${bun}번 ${nm} 제출 완료! (${checked.length}/${ITEMS.length} 확인) 오늘 시험 잘 보세요! 💪`);
+  }catch(err){
+    show(msg, 'err', '제출하지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.');
+  }finally{
+    btn.disabled = false; btn.textContent = '체크리스트 제출';
+  }
+});
+
+/* ---------- 교사용 ---------- */
+(() => { const t = new Date(Date.now() + 9*3600e3).toISOString().slice(0,10); if(t === '2026-12-16') $('#tday').value = t; })();
+$('#toTeacher').onclick = () => { $('#student').style.display='none'; $('#teacher').style.display='block'; window.scrollTo(0,0); };
+$('#backBtn').onclick  = () => { $('#teacher').style.display='none'; $('#student').style.display='block'; };
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+$('#loadBtn').onclick = async () => {
+  const tmsg = $('#tmsg'), out = $('#tout');
+  out.innerHTML = '';
+  if(!configured()){ show(tmsg, 'err', '파일 안의 SCRIPT_URL을 먼저 설정해 주세요.'); return; }
+  const ban = $('#tban').value.trim();
+  const key = $('#tkey').value;
+  if(!key){ show(tmsg, 'err', '비밀번호를 입력해 주세요.'); return; }
+  if(!/^\d{1,2}$/.test(ban)){ show(tmsg, 'err', '반을 숫자로 입력해 주세요.'); return; }
+  show(tmsg, 'ok', '불러오는 중…');
+  try{
+    const res = await fetch(SCRIPT_URL + '?ban=' + encodeURIComponent(ban) + '&key=' + encodeURIComponent(key) + '&kind=' + encodeURIComponent(KIND));
+    const data = await res.json();
+    if(!data.ok){ show(tmsg, 'err', data.error || '불러오지 못했어요.'); return; }
+    tmsg.className = 'msg';
+    render(data.rows);
+  }catch(err){ show(tmsg, 'err', '불러오지 못했어요. 연결을 확인해 주세요.'); }
+};
+
+function render(rows){
+  const fBan = $('#tban').value.trim();
+  // 같은 반·번호는 마지막 제출만
+  const latest = new Map();
+  const day = $('#tday').value;
+  rows = rows.filter(r => String(r.time).startsWith(day));
+  rows.forEach(r => latest.set(`${r.ban}-${r.bun}`, r));
+  let list = [...latest.values()];
+  if(fBan) list = list.filter(r => String(r.ban) === fBan);
+  list.sort((a,b) => (a.ban - b.ban) || (a.bun - b.bun));
+
+  const done = list.filter(r => !r.unchecked).length;
+
+  // 항목별 미체크 인원
+  const tally = {};
+  list.forEach(r => String(r.unchecked||'').split(' | ').filter(Boolean).forEach(u => tally[u]=(tally[u]||0)+1));
+  const tallyHtml = Object.keys(tally).length
+    ? '<p class="missing"><b>항목별 미확인 인원:</b> ' + Object.entries(tally).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<span class="pill no">${esc(k)} ${v}명</span>`).join('') + '</p>'
+    : '';
+
+  $('#tout').innerHTML = `
+    <div class="stats">
+      <div class="stat"><b>${list.length}</b><span>제출</span></div>
+      <div class="stat"><b>${done}</b><span>전 항목 확인</span></div>
+      <div class="stat"><b>${list.length - done}</b><span>미확인 항목 있음</span></div>
+    </div>
+    ${tallyHtml}
+    <div style="overflow:auto;max-height:60vh;margin-top:10px">
+    <table class="rtable">
+      <tr><th>반</th><th>번호</th><th>이름</th><th>확인</th><th>미확인 항목</th><th>제출 시각</th></tr>
+      ${list.map(r => `<tr>
+        <td>${esc(r.ban)}</td><td>${esc(r.bun)}</td><td>${esc(r.name)}</td>
+        <td>${esc(r.score)}</td>
+        <td>${r.unchecked ? String(r.unchecked).split(' | ').map(u=>`<span class="pill no">${esc(u)}</span>`).join('') : '<span class="pill ok">모두 확인</span>'}</td>
+        <td>${esc(r.time)}</td></tr>`).join('')}
+    </table></div>`;
+}
+</script>
+</body>
+</html>
